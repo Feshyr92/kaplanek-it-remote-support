@@ -87,7 +87,22 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         ),
       Align(
         alignment: Alignment.center,
-        child: loadLogo(),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+          child: Column(children: [
+            Image.asset('assets/kaplanek_schild.png', height: 64, fit: BoxFit.contain),
+            const SizedBox(height: 8),
+            const Text.rich(TextSpan(children: [
+              TextSpan(text: 'KAPLANEK', style: TextStyle(fontWeight: FontWeight.w700)),
+              TextSpan(text: ':IT', style: TextStyle(color: Color(0xFF0078FF), fontWeight: FontWeight.w700)),
+            ]), textAlign: TextAlign.center, style: TextStyle(fontSize: 18)),
+            const Text('Remote Support', textAlign: TextAlign.center),
+            const SizedBox(height: 6),
+            const Text('Nur nach Ihrer Freigabe.\nSie können die Sitzung jederzeit beenden.', textAlign: TextAlign.center, style: TextStyle(fontSize: 11)),
+            const SizedBox(height: 5),
+            const Text('Basiert auf RustDesk · AGPLv3', textAlign: TextAlign.center, style: TextStyle(fontSize: 10)),
+          ]),
+        ),
       ),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),

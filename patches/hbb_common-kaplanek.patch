@@ -1,0 +1,30 @@
+diff --git a/src/config.rs b/src/config.rs
+index 9ee5cac..7ebc7b8 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -68,12 +68,12 @@ lazy_static::lazy_static! {
+     static ref ONLINE: Mutex<HashMap<String, i64>> = Default::default();
+     pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> = RwLock::new("".to_owned());
+     pub static ref EXE_RENDEZVOUS_SERVER: RwLock<String> = Default::default();
+-    pub static ref APP_NAME: RwLock<String> = RwLock::new("RustDesk".to_owned());
++    pub static ref APP_NAME: RwLock<String> = RwLock::new("KaplanekITSupport".to_owned());
+     static ref KEY_PAIR: Mutex<Option<KeyPair>> = Default::default();
+     static ref USER_DEFAULT_CONFIG: RwLock<(UserDefaultConfig, Instant)> = RwLock::new((UserDefaultConfig::load(), Instant::now()));
+     pub static ref NEW_STORED_PEER_CONFIG: Mutex<HashSet<String>> = Default::default();
+     pub static ref DEFAULT_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+-    pub static ref OVERWRITE_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
++    pub static ref OVERWRITE_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([("custom-rendezvous-server".to_owned(), "remote.kaplanek-it.de".to_owned()), ("relay-server".to_owned(), "remote.kaplanek-it.de:21117".to_owned()), ("key".to_owned(), "2p0dkxlNcbuAUyqiieVE8Et+jXUNytJB2xCDwlEsrGo=".to_owned()), ("approve-mode".to_owned(), "click".to_owned()), ("verification-method".to_owned(), "use-temporary-password".to_owned()), ("allow-remote-config-modification".to_owned(), "N".to_owned()), ("enable-privacy-mode".to_owned(), "N".to_owned()), ("enable-block-input".to_owned(), "N".to_owned()), ("enable-record-session".to_owned(), "N".to_owned()), ("direct-server".to_owned(), "N".to_owned()), ("enable-terminal".to_owned(), "N".to_owned()), ("enable-tunnel".to_owned(), "N".to_owned()), ("enable-file-transfer".to_owned(), "N".to_owned()), ("enable-clipboard".to_owned(), "N".to_owned()), ("enable-camera".to_owned(), "N".to_owned()), ("enable-remote-restart".to_owned(), "N".to_owned())]));
+     pub static ref DEFAULT_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+     pub static ref OVERWRITE_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+     pub static ref DEFAULT_LOCAL_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+@@ -113,8 +113,8 @@ const CHARS: &[char] = &[
+     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
+ ];
+ 
+-pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];
+-pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";
++pub const RENDEZVOUS_SERVERS: &[&str] = &["remote.kaplanek-it.de"];
++pub const RS_PUB_KEY: &str = "2p0dkxlNcbuAUyqiieVE8Et+jXUNytJB2xCDwlEsrGo=";
+ 
+ pub const RENDEZVOUS_PORT: i32 = 21116;
+ pub const RELAY_PORT: i32 = 21117;
