@@ -462,8 +462,8 @@ class _CmHeaderState extends State<_CmHeader>
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: [
-            Color(0xff00bfe1),
-            Color(0xff0071ff),
+            Color(0xFF0B203B),
+            Color(0xFF0066D9),
           ],
         ),
       ),
@@ -535,9 +535,9 @@ class _CmHeaderState extends State<_CmHeader>
                     Text(
                       client.authorized
                           ? client.disconnected
-                              ? translate("Disconnected")
-                              : translate("Connected")
-                          : "${translate("Request access to your device")}...",
+                              ? 'Fernwartung beendet'
+                              : 'Fernwartung aktiv'
+                          : "${'Fernwartungsanfrage'}...",
                       style: TextStyle(color: Colors.white),
                     ).marginOnly(right: 8.0),
                     if (client.authorized)
@@ -1040,7 +1040,7 @@ class _CmControlPanel extends StatelessWidget {
               child: buildButton(context,
                   color: Colors.redAccent,
                   onClick: handleDisconnect,
-                  text: 'Disconnect',
+                  text: 'Sitzung beenden',
                   icon: Icon(
                     Icons.link_off_rounded,
                     color: Colors.white,
@@ -1088,7 +1088,7 @@ class _CmControlPanel extends StatelessWidget {
             handleElevate(context);
             windowManager.minimize();
           },
-              text: 'Accept and Elevate',
+              text: 'Mit Adminrechten erlauben',
               icon: Icon(
                 Icons.security_rounded,
                 color: Colors.white,
@@ -1111,7 +1111,7 @@ class _CmControlPanel extends StatelessWidget {
                         handleAccept(context);
                         windowManager.minimize();
                       },
-                      text: 'Accept',
+                      text: 'Zugriff erlauben',
                       textColor: Colors.white,
                     ),
                   ],
@@ -1123,7 +1123,7 @@ class _CmControlPanel extends StatelessWidget {
                 color: Colors.transparent,
                 border: Border.all(color: Colors.grey),
                 onClick: handleDisconnect,
-                text: 'Cancel',
+                text: 'Ablehnen',
                 textColor: null,
               ),
             ),

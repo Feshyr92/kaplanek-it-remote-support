@@ -3862,14 +3862,12 @@ class _LogoState extends State<_Logo> {
 Widget loadLogo() => const _Logo();
 
 Widget loadIcon(double size) {
-  return Image.asset('assets/icon.png',
-      width: size,
-      height: size,
-      errorBuilder: (ctx, error, stackTrace) => SvgPicture.asset(
-            'assets/icon.svg',
-            width: size,
-            height: size,
-          ));
+  return Image.asset(
+    'assets/kaplanek_schild.png',
+    width: size,
+    height: size,
+    fit: BoxFit.contain,
+  );
 }
 
 var imcomingOnlyHomeSize = Size(380, 620);
