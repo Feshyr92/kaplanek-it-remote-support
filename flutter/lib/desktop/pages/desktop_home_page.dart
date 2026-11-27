@@ -85,28 +85,111 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           alignment: Alignment.center,
           child: loadPowered(context),
         ),
-      Align(
-        alignment: Alignment.center,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-          child: Column(children: [
-            Image.asset('assets/kaplanek_schild.png', height: 64, fit: BoxFit.contain),
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(20),
+        decoration: const BoxDecoration(
+          color: Color(0xFFF0F6FF),
+        ),
+        child: Column(
+          children: [
+            Image.asset(
+              'assets/kaplanek_schild.png',
+              height: 72,
+              fit: BoxFit.contain,
+            ),
+            const SizedBox(height: 12),
+            const Text.rich(
+              TextSpan(children: [
+                TextSpan(text: 'KAPLANEK'),
+                TextSpan(
+                  text: ':IT',
+                  style: TextStyle(color: Color(0xFF0078FF)),
+                ),
+              ]),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                color: Color(0xFF0B203B),
+              ),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Computer- & IT-Service',
+              style: TextStyle(
+                fontSize: 13,
+                color: Color(0xFF53657E),
+              ),
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              'Wir helfen Ihnen einfach weiter.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF0B203B),
+              ),
+            ),
+            const SizedBox(height: 10),
+            const Text(
+              'Teilen Sie Ihrem Techniker Ihre Support-ID mit.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14,
+                color: Color(0xFF53657E),
+              ),
+            ),
+            const SizedBox(height: 16),
+            const Icon(
+              Icons.verified_user_outlined,
+              color: Color(0xFF0066D9),
+              size: 28,
+            ),
             const SizedBox(height: 8),
-            const Text.rich(TextSpan(children: [
-              TextSpan(text: 'KAPLANEK', style: TextStyle(fontWeight: FontWeight.w700)),
-              TextSpan(text: ':IT', style: TextStyle(color: Color(0xFF0078FF), fontWeight: FontWeight.w700)),
-            ]), textAlign: TextAlign.center, style: TextStyle(fontSize: 18)),
-            const Text('Remote Support', textAlign: TextAlign.center),
+            const Text(
+              'Sie behalten die Kontrolle.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF0B203B),
+              ),
+            ),
             const SizedBox(height: 6),
-            const Text('Nur nach Ihrer Freigabe.\nSie können die Sitzung jederzeit beenden.', textAlign: TextAlign.center, style: TextStyle(fontSize: 11)),
-            const SizedBox(height: 5),
-            const Text('Basiert auf RustDesk · AGPLv3', textAlign: TextAlign.center, style: TextStyle(fontSize: 10)),
-          ]),
+            const Text(
+              'Bestätigen Sie den Zugriff nur für Ihren Techniker.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 12,
+                color: Color(0xFF53657E),
+              ),
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'QuickSupport v0.2 - RustDesk / AGPLv3',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 10,
+                color: Color(0xFF53657E),
+              ),
+            ),
+          ],
         ),
       ),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
-      if (!isOutgoingOnly) buildPasswordBoard(context),
+      if (!isOutgoingOnly)
+        ChangeNotifierProvider.value(
+          value: gFFI.serverModel,
+          child: Consumer<ServerModel>(
+            builder: (context, model, child) {
+              return model.approveMode == 'click'
+                  ? const SizedBox.shrink()
+                  : buildPasswordBoard(context);
+            },
+          ),
+        ),
       FutureBuilder<Widget>(
         future: Future.value(
             Obx(() => buildHelpCards(stateGlobal.updateUrl.value))),
@@ -144,7 +227,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     return ChangeNotifierProvider.value(
       value: gFFI.serverModel,
       child: Container(
-        width: isIncomingOnly ? 280.0 : 200.0,
+        width: isIncomingOnly ? 380.0 : 320.0,
         color: Theme.of(context).colorScheme.background,
         child: Stack(
           children: [
@@ -204,7 +287,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final model = gFFI.serverModel;
     return Container(
       margin: const EdgeInsets.only(left: 20, right: 11),
-      height: 57,
+      height: 90,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
@@ -220,13 +303,13 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    height: 25,
+                    height: 42,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          translate("ID"),
+                          'Support-ID',
                           style: TextStyle(
                               fontSize: 14,
                               color: Theme.of(context)
@@ -235,7 +318,20 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                   ?.color
                                   ?.withOpacity(0.5)),
                         ).marginOnly(top: 5),
-                        buildPopupMenu(context)
+                        IconButton(
+                          tooltip: 'Support-ID kopieren',
+                          icon: const Icon(
+                            Icons.copy_rounded,
+                            size: 18,
+                            color: Color(0xFF0066D9),
+                          ),
+                          onPressed: () {
+                            Clipboard.setData(
+                              ClipboardData(text: model.serverId.text),
+                            );
+                            showToast('Support-ID kopiert');
+                          },
+                        )
                       ],
                     ),
                   ),
@@ -254,7 +350,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                           contentPadding: EdgeInsets.only(top: 10, bottom: 10),
                         ),
                         style: TextStyle(
-                          fontSize: 22,
+                          fontSize: 28,
                         ),
                       ).workaroundFreezeLinuxMint(),
                     ),
