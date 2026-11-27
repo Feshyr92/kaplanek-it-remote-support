@@ -112,6 +112,34 @@ mod tests {
     }
 
     #[tokio::test]
+    #[ignore = "Requires QuickSupport customer configuration"]
+    async fn quicksupport_rejects_outgoing_password_login() {
+        assert!(hbb_common::config::is_incoming_only());
+
+        let session = Session::<FlutterHandler>::default();
+        let (mut stream, mut peer) = connection().await;
+
+        let accepted = client::handle_hash(
+            session.lc.clone(),
+            "test-password",
+            Hash::default(),
+            &session,
+            &mut Default::default(),
+            &mut stream,
+        ).await;
+
+        assert!(!accepted);
+
+        let bytes = peer.next_timeout(3000).await.unwrap().unwrap();
+        let message = Message::parse_from_bytes(&bytes).unwrap();
+
+        assert_eq!(
+            message.misc().close_reason(),
+            "Connection not allowed in incoming-only mode"
+        );
+    }
+
+    #[tokio::test]
     async fn configured_passwords_are_skipped_only_for_the_selected_connection() {
         for conn_type in [
             ConnType::DEFAULT_CONN,
@@ -270,5 +298,23 @@ mod tests {
         let saved = PeerConfig::load(&id).password;
         PeerConfig::remove(&id);
         assert_eq!(saved, config.password);
+    }
+}
+
+
+#[cfg(test)]
+mod quicksupport_policy_tests {
+    use hbb_common::config;
+
+    #[test]
+    #[ignore = "Requires the compiled QuickSupport customer configuration"]
+    fn quicksupport_customer_restrictions() {
+        assert!(config::is_incoming_only());
+        assert!(!config::is_outgoing_only());
+        assert!(config::is_disable_settings());
+        assert!(config::is_disable_installation());
+        assert!(config::is_disable_ab());
+        assert!(config::is_disable_account());
+        assert!(config::is_disable_tcp_listen());
     }
 }
