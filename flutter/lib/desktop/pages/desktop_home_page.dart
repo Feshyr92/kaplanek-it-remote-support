@@ -78,6 +78,19 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   Widget buildLeftPane(BuildContext context) {
     final isIncomingOnly = bind.isIncomingOnly();
     final isOutgoingOnly = bind.isOutgoingOnly();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final brandBackground = isDark
+        ? const Color(0xFF142238)
+        : const Color(0xFFF0F6FF);
+    final brandText = isDark
+        ? const Color(0xFFE6EEFB)
+        : const Color(0xFF0B203B);
+    final brandSecondary = isDark
+        ? const Color(0xFFACBDD2)
+        : const Color(0xFF53657E);
+    final brandAccent = isDark
+        ? const Color(0xFF69ADFF)
+        : const Color(0xFF0078FF);
     final children = <Widget>[
       if (!isOutgoingOnly) buildPresetPasswordWarning(),
       if (bind.isCustomClient())
@@ -88,90 +101,102 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       Container(
         width: double.infinity,
         padding: const EdgeInsets.all(20),
-        decoration: const BoxDecoration(
-          color: Color(0xFFF0F6FF),
+        decoration: BoxDecoration(
+          color: brandBackground,
+          border: isDark
+              ? const Border(bottom: BorderSide(color: Color(0xFF2A3C55)))
+              : null,
         ),
         child: Column(
           children: [
-            Image.asset(
-              'assets/kaplanek_schild.png',
-              height: 72,
-              fit: BoxFit.contain,
+            Container(
+              padding: EdgeInsets.all(isDark ? 6.0 : 0.0),
+              decoration: isDark
+                  ? BoxDecoration(
+                      color: const Color(0xFFF0F6FF),
+                      borderRadius: BorderRadius.circular(14),
+                    )
+                  : null,
+              child: Image.asset(
+                'assets/kaplanek_schild.png',
+                height: isDark ? 66.0 : 72.0,
+                fit: BoxFit.contain,
+              ),
             ),
             const SizedBox(height: 12),
-            const Text.rich(
+            Text.rich(
               TextSpan(children: [
-                TextSpan(text: 'KAPLANEK'),
+                const TextSpan(text: 'KAPLANEK'),
                 TextSpan(
                   text: ':IT',
-                  style: TextStyle(color: Color(0xFF0078FF)),
+                  style: TextStyle(color: brandAccent),
                 ),
               ]),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0B203B),
+                color: brandText,
               ),
             ),
             const SizedBox(height: 4),
-            const Text(
+            Text(
               'Computer- & IT-Service',
               style: TextStyle(
                 fontSize: 13,
-                color: Color(0xFF53657E),
+                color: brandSecondary,
               ),
             ),
             const SizedBox(height: 20),
-            const Text(
+            Text(
               'Wir helfen Ihnen einfach weiter.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF0B203B),
+                color: brandText,
               ),
             ),
             const SizedBox(height: 10),
-            const Text(
+            Text(
               'Teilen Sie Ihrem Techniker Ihre Support-ID mit.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
-                color: Color(0xFF53657E),
+                color: brandSecondary,
               ),
             ),
             const SizedBox(height: 16),
-            const Icon(
+            Icon(
               Icons.verified_user_outlined,
-              color: Color(0xFF0066D9),
+              color: isDark ? brandAccent : const Color(0xFF0066D9),
               size: 28,
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Sie behalten die Kontrolle.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF0B203B),
+                color: brandText,
               ),
             ),
             const SizedBox(height: 6),
-            const Text(
+            Text(
               'Bestätigen Sie den Zugriff nur für Ihren Techniker.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 12,
-                color: Color(0xFF53657E),
+                color: brandSecondary,
               ),
             ),
             const SizedBox(height: 12),
-            const Text(
-              'QuickSupport v0.3 - RustDesk / AGPLv3',
+            Text(
+              'QuickSupport v0.4 - RustDesk / AGPLv3',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 10,
-                color: Color(0xFF53657E),
+                color: brandSecondary,
               ),
             ),
           ],
@@ -522,10 +547,18 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             height: 10.0,
           ),
           if (!isOutgoingOnly)
-            Text(
-              translate("desk_tip"),
-              overflow: TextOverflow.clip,
-              style: Theme.of(context).textTheme.bodySmall,
+            ChangeNotifierProvider.value(
+              value: gFFI.serverModel,
+              child: Consumer<ServerModel>(
+                builder: (context, model, child) => Text(
+                  bind.isIncomingOnly() && model.approveMode == 'click'
+                      ? 'Teilen Sie Ihrem Techniker Ihre Support-ID mit. '
+                          'Der Zugriff erfolgt erst nach Ihrer Bestätigung.'
+                      : translate("desk_tip"),
+                  overflow: TextOverflow.clip,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
             ),
           if (isOutgoingOnly)
             Text(
